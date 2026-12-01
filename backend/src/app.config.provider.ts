@@ -6,6 +6,7 @@ export const configProvider = {
   provide: CONFIG,
   useFactory: (configService: ConfigService): AppConfig => ({
     port: Number(configService.getOrThrow<string>('PORT')),
+    logger: configService.get<string>('LOGGER', 'dev'),
     database: {
       driver: configService.getOrThrow<string>('DATABASE_DRIVER'),
       host: configService.getOrThrow<string>('DATABASE_HOST'),
@@ -20,6 +21,7 @@ export const configProvider = {
 
 export interface AppConfig {
   port: number;
+  logger: string;
   database: AppConfigDatabase;
 }
 
