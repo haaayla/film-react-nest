@@ -3,6 +3,8 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
+ARG VITE_API_URL
+ARG VITE_CDN_URL
 RUN npm run build
 
 FROM alpine:3.20

@@ -1,8 +1,10 @@
 import { LoggerService } from '@nestjs/common';
 
+export type LogLevel = 'log' | 'error' | 'warn' | 'debug' | 'verbose' | 'fatal';
+
 export abstract class BaseLogger implements LoggerService {
   abstract formatMessage(
-    level: string,
+    level: LogLevel,
     message: unknown,
     ...optionalParams: unknown[]
   ): string;

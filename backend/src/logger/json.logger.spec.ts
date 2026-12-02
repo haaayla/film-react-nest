@@ -1,16 +1,5 @@
+import { logMethods } from '../../test/fixtures';
 import { JsonLogger } from './json.logger';
-
-type LogMethod = 'log' | 'error' | 'warn' | 'debug' | 'verbose' | 'fatal';
-type ConsoleMethod = 'log' | 'error' | 'warn' | 'debug';
-
-const methods: [LogMethod, ConsoleMethod][] = [
-  ['log', 'log'],
-  ['error', 'error'],
-  ['warn', 'warn'],
-  ['debug', 'debug'],
-  ['verbose', 'log'],
-  ['fatal', 'error'],
-];
 
 describe('JsonLogger', () => {
   let logger: JsonLogger;
@@ -60,7 +49,7 @@ describe('JsonLogger', () => {
     });
   });
 
-  describe.each(methods)('метод %s', (method, consoleMethod) => {
+  describe.each(logMethods)('метод %s', (method, consoleMethod) => {
     it(`пишет запись уровня "${method}" через console.${consoleMethod}`, () => {
       const spy = jest.spyOn(console, consoleMethod).mockImplementation();
 

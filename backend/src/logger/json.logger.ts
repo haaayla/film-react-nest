@@ -1,10 +1,10 @@
 import { Injectable } from '@nestjs/common';
-import { BaseLogger } from './base.logger';
+import { BaseLogger, LogLevel } from './base.logger';
 
 @Injectable()
 export class JsonLogger extends BaseLogger {
   formatMessage(
-    level: string,
+    level: LogLevel,
     message: unknown,
     ...optionalParams: unknown[]
   ): string {

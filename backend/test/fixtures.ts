@@ -1,5 +1,17 @@
 import { FilmDto, ScheduleDto } from '../src/films/dto/films.dto';
+import { LogLevel } from '../src/logger/base.logger';
 import { OrderDto, TicketDto } from '../src/order/dto/order.dto';
+
+export type ConsoleMethod = 'log' | 'error' | 'warn' | 'debug';
+
+export const logMethods: [LogLevel, ConsoleMethod][] = [
+  ['log', 'log'],
+  ['error', 'error'],
+  ['warn', 'warn'],
+  ['debug', 'debug'],
+  ['verbose', 'log'],
+  ['fatal', 'error'],
+];
 
 export const film: FilmDto = {
   id: 'film-1',

@@ -21,7 +21,7 @@ services:
     restart: unless-stopped
     env_file: .env
     ports:
-      - "8080:80"
+      - "127.0.0.1:8080:80"
     volumes:
       - pgadmin_data:/var/lib/pgadmin
     depends_on:
