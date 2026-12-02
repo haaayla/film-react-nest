@@ -4,11 +4,12 @@ on:
   push:
     branches:
       - main
-      - review-2
+  pull_request:
+    branches:
+      - main
 
 permissions:
   contents: read
-  packages: write
 
 jobs:
   test:
@@ -41,7 +42,11 @@ jobs:
 
   build-and-push:
     needs: test
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     strategy:
       matrix:
         include:
