@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - review-2
 
 permissions:
   contents: read
@@ -34,6 +35,9 @@ jobs:
 
       - name: Test
         run: npm test
+
+      - name: E2E tests
+        run: npm run test:e2e
 
   build-and-push:
     needs: test

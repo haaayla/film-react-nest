@@ -16,15 +16,7 @@ API: https://api.film-haaayla.nomorepartiessite.ru/api/afisha/films
 
 `docker compose up -d --build`
 
-Загрузите данные в базу:
-
-`docker compose exec -T database psql -U prac -d prac < backend/test/prac.init.sql`
-
-`docker compose exec -T database psql -U prac -d prac < backend/test/prac.films.sql`
-
-`docker compose exec -T database psql -U prac -d prac < backend/test/prac.shedules.sql`
-
-Первый файл покажет ожидаемую ошибку: база `prac` уже существует.
+При первом запуске база заполнится сама: скрипт `backend/test/init-db.sh` выполнит SQL-файлы из `backend/test`. Чтобы заполнить её заново, удалите данные командой `docker compose down -v` и запустите проект снова.
 
 Сайт откроется на http://localhost, pgAdmin на http://localhost:8080. Логин и пароль для pgAdmin лежат в `.env`. Чтобы подключиться к базе в pgAdmin, укажите хост `database`, порт `5432`, а имя базы, пользователя и пароль возьмите из `.env`.
 
@@ -89,7 +81,9 @@ API: https://api.film-haaayla.nomorepartiessite.ru/api/afisha/films
 
 В папке `backend`:
 
-`npm test` - тесты
+`npm test` - юнит-тесты
+
+`npm run test:e2e` - e2e-тесты API (база данных не нужна)
 
 `npm run lint` - проверка кода
 
@@ -97,7 +91,7 @@ API: https://api.film-haaayla.nomorepartiessite.ru/api/afisha/films
 
 Образы собирает GitHub Actions и кладёт в GitHub Container Registry (`ghcr.io`). Сборка запускается при коммитах в `main`.
 
-На сервере лежат `docker-compose.yml`, `docker-compose.prod.yml`, `nginx/nginx.prod.conf` и `.env`. Обновить проект там можно так:
+На сервере лежат `docker-compose.yml`, `docker-compose.prod.yml`, `nginx/nginx.prod.conf`, SQL-файлы и `init-db.sh` из `backend/test`, а также `.env`. Обновить проект там можно так:
 
 `docker compose -f docker-compose.yml -f docker-compose.prod.yml pull`
 

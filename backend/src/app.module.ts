@@ -17,8 +17,8 @@ import { OrderModule } from './order/order.module';
     FilmsModule,
     OrderModule,
     ServeStaticModule.forRoot({
-      rootPath: path.join(__dirname, '..', 'public'),
-      exclude: ['/(.*)'],
+      rootPath: path.join(__dirname, '..', 'public', 'content'),
+      serveRoot: '/content',
     }),
   ],
 })

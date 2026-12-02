@@ -15,6 +15,10 @@ services:
       POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      - ./backend/test/init-db.sh:/docker-entrypoint-initdb.d/init-db.sh:ro
+      - ./backend/test/prac.init.sql:/sql/prac.init.sql:ro
+      - ./backend/test/prac.films.sql:/sql/prac.films.sql:ro
+      - ./backend/test/prac.shedules.sql:/sql/prac.shedules.sql:ro
     networks:
       - film-network
     logging: *default-logging
