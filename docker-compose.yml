@@ -1,7 +1,14 @@
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   database:
     image: postgres:16-alpine
     restart: unless-stopped
+    env_file: .env
     environment:
       POSTGRES_DB: ${DATABASE_NAME}
       POSTGRES_USER: ${DATABASE_USERNAME}
@@ -10,6 +17,7 @@ services:
       - postgres_data:/var/lib/postgresql/data
     networks:
       - film-network
+    logging: *default-logging
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
@@ -28,6 +36,7 @@ services:
       - database
     networks:
       - film-network
+    logging: *default-logging
 
   backend:
     build: ./backend
@@ -39,6 +48,17 @@ services:
         condition: service_healthy
     networks:
       - film-network
+    logging: *default-logging
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://127.0.0.1:' + process.env.PORT + '/').then(() => process.exit(0), () => process.exit(1))
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 
   frontend:
     build: ./frontend
@@ -48,6 +68,7 @@ services:
       - frontend_dist:/static
     networks:
       - film-network
+    logging: *default-logging
 
   nginx:
     build: ./nginx
@@ -64,6 +85,7 @@ services:
         condition: service_completed_successfully
     networks:
       - film-network
+    logging: *default-logging
 
 networks:
   film-network:

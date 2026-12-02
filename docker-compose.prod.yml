@@ -1,3 +1,9 @@
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   nginx:
     ports:
@@ -21,6 +27,7 @@ services:
       certbot renew --webroot -w /var/www/certbot; sleep 12h & wait $${!}; done'
     networks:
       - film-network
+    logging: *default-logging
 
 volumes:
   certbot_certs:
